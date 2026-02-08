@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; }
+        #countdown { font-size: 48px; margin-top: 20px; }
+        #candle { width: 50px; height: 100px; background-color: #ffcc00; position: relative; margin: auto; }
+        #flame { width: 20px; height: 20px; background-color: orange; border-radius: 50%; position: absolute; top: -10px; left: 15px; animation: flame 0.5s infinite; }
+        @keyframes flame { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .confetti { width: 10px; height: 10px; position: absolute; }
+        /* Add styles for confetti animation */
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday!</h1>
+    <div id="countdown"></div>
+    <div id="candle"><div id="flame"></div></div>
+    <input type="file" id="photoUpload" accept="image/*" />
+    <audio controls>
+        <source src="birthday-song.mp3" type="audio/mpeg">
+        Your browser does not support the audio tag.
+    </audio>
+    <script>
+        // Countdown Logic
+        const countdownDate = new Date("2026-02-08T17:16:57Z").getTime();
+        const countdownElement = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s `;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                countdownElement.innerHTML = "EXPIRED";
+                // Trigger confetti and blow detection here
+            }
+        }
+
+        const timer = setInterval(updateCountdown, 1000);
+
+        // Blow detection logic (simplified)
+        document.getElementById('photoUpload').addEventListener('change', function() {
+            // Handle photo upload here
+        });
+    </script>
+</body>
+</html>
